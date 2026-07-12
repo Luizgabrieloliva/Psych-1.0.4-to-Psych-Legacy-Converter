@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Psych 1.0.4 → Legacy Chart</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Rubik:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #0a1512;
+  --bg2: #0f2019;
+  --panel: #122820;
+  --panel-line: #234238;
+  --teal: #35e0b0;
+  --orange: #ff9d4d;
+  --red: #ff4d6d;
+  --text: #eefaf4;
+  --muted: #83a89b;
+  --mono: 'Space Mono', 'JetBrains Mono', monospace;
+  --display: 'Bungee', 'Arial Black', sans-serif;
+  --body: 'Rubik', sans-serif;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background: radial-gradient(ellipse at 15% -10%, #163a2e 0%, var(--bg) 55%), var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  min-height:100vh;
+  padding: 28px 20px 60px;
+}
+
+.wrap{ max-width: 1180px; margin:0 auto; }
+
+header{ text-align:center; margin-bottom: 28px; position:relative; }
+header h1{
+  font-family: var(--display);
+  font-size: clamp(22px, 4.2vw, 42px);
+  letter-spacing: 1px;
+  margin:0;
+  text-shadow: 3px 3px 0 var(--orange), -2px -2px 0 var(--teal);
+}
+header h1 .arrow{ color: var(--teal); text-shadow:none; padding: 0 6px; font-size: 0.7em; vertical-align:middle; }
+header p{ color: var(--muted); margin: 10px auto 0; max-width: 680px; font-size: 14.5px; line-height:1.5; }
+
+.pipeline{
+  display:flex; justify-content:center; align-items:center; gap: 10px;
+  margin: 18px 0 0; flex-wrap:wrap;
+}
+.pipeline span{
+  font-family: var(--mono); font-size: 11px; padding: 5px 12px; border-radius: 20px;
+  border: 1px solid var(--panel-line); color: var(--muted);
+}
+.pipeline span.hot{ color: var(--bg); background: var(--teal); border-color: var(--teal); font-weight:700; }
+.pipeline .sep{ color: var(--orange); border:none; padding:0; }
+
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 26px;
+}
+@media (max-width: 880px){ .grid{ grid-template-columns: 1fr; } }
+
+.panel{
+  background: linear-gradient(180deg, var(--panel), var(--bg2));
+  border: 1px solid var(--panel-line);
+  border-radius: 14px;
+  padding: 18px 18px 20px;
+  position:relative;
+}
+.panel::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; }
+.panel.left::before{ background: var(--teal); }
+.panel.right::before{ background: var(--orange); }
+
+.panel h2{
+  font-family: var(--display);
+  font-size: 14px;
+  margin: 4px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.panel.left h2{ color: var(--teal); }
+.panel.right h2{ color: var(--orange); }
+.tag{
+  font-family: var(--mono); font-size: 10px; color: var(--bg);
+  background: var(--muted); padding: 2px 7px; border-radius: 20px; font-weight:700;
+}
+
+.subtitle{ color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+
+textarea{
+  width:100%;
+  background: #081310;
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px;
+  resize: vertical;
+  min-height: 380px;
+}
+textarea:focus{ outline:none; border-color: var(--teal); }
+
+.row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+
+button{
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 15px;
+  cursor:pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+button:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+button:active{ transform: translateY(0); }
+
+.btn-secondary{ background: transparent; color: var(--text); border: 1px solid var(--panel-line); }
+.btn-file{ background: transparent; color: var(--muted); border: 1px dashed var(--panel-line); font-size:12px; }
+.btn-teal{ background: var(--teal); color: #05261c; }
+
+.convert-cta{ display:flex; justify-content:center; margin: 24px 0; }
+.convert-cta button{
+  font-family: var(--display);
+  font-size: 16px;
+  padding: 14px 34px;
+  background: linear-gradient(90deg, var(--teal), var(--orange));
+  color: #0a1512;
+  border-radius: 40px;
+  box-shadow: 0 6px 24px rgba(53,224,176,0.3);
+}
+
+.stats{
+  display:flex; gap: 14px; margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); flex-wrap:wrap;
+}
+.stats b{ color: var(--teal); }
+
+.error{
+  margin-top: 10px;
+  background: #2b0f16;
+  border: 1px solid var(--red);
+  color: #ffb9c8;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  display:none;
+}
+
+.warnbox{
+  margin-top: 12px;
+  background: #2b2008;
+  border: 1px solid #6a4d12;
+  color: #ffd98b;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height:1.6;
+  display:none;
+}
+.warnbox.show{ display:block; }
+.warnbox b{ color: var(--orange); }
+
+.notes{
+  margin-top: 22px;
+  background: #1c1608;
+  border: 1px solid #4a3a12;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.notes h3{ margin:0 0 8px; font-family: var(--display); font-size: 13px; color: var(--orange); }
+.notes ul{ margin:0; padding-left: 18px; color: #e8d9ad; font-size: 13px; line-height: 1.6; }
+.notes ul li b{ color: var(--orange); }
+
+footer{ text-align:center; margin-top: 34px; color: var(--muted); font-size: 12px; }
+footer a{ color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PSYCH 1.0.4 <span class="arrow">→</span> LEGACY</h1>
+    <p>Cole um chart no formato <b>"flat" do Psych Engine 1.0.4</b> (sem o wrapper <code>song</code>, com <code>player1</code>/<code>gfVersion</code>/<code>events</code> na raiz e <code>format: "psych_v1_convert"</code>) e converta pro formato <b>Legacy</b> antigo (<code>{"song": {...}}</code>), compatível com engines mais simples/antigas.</p>
+    <div class="pipeline">
+      <span class="hot">Psych 1.0.4 (flat)</span>
+      <span class="sep">⇢</span>
+      <span>strip noteType / events / bpm por seção</span>
+      <span class="sep">⇢</span>
+      <span class="hot">Legacy ("song" wrapper)</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="panel left">
+      <h2>Entrada <span class="tag">PSYCH 1.0.4</span></h2>
+      <p class="subtitle">Formato "flat": <code>player1</code>, <code>player2</code>, <code>gfVersion</code>, <code>notes[].sectionNotes</code> (com 4º valor <code>noteType</code>), <code>events</code>, <code>format: "psych_v1_convert"</code> etc, tudo na raiz do JSON.</p>
+      <textarea id="input" spellcheck="false" placeholder="Cole aqui o chart no formato Psych Engine 1.0.4..."></textarea>
+      <div class="row">
+        <button class="btn-secondary" onclick="loadExample()">Carregar exemplo</button>
+        <label class="btn-file" style="cursor:pointer;">
+          📁 Enviar arquivo .json
+          <input type="file" id="fileInput" accept=".json" style="display:none">
+        </label>
+      </div>
+      <div class="error" id="errorBox"></div>
+    </div>
+
+    <div class="panel right">
+      <h2>Saída <span class="tag">LEGACY .JSON</span></h2>
+      <p class="subtitle">Formato antigo: <code>{"song": {"song","bpm","speed","notes":[{"sectionNotes","lengthInSteps","mustHitSection"}]}}</code>.</p>
+      <textarea id="output" spellcheck="false" readonly placeholder="O chart Legacy convertido vai aparecer aqui..."></textarea>
+      <div class="row">
+        <button class="btn-teal" onclick="copyOutput()">📋 Copiar código</button>
+        <button class="btn-secondary" onclick="downloadOutput()">⬇️ Baixar .json</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="warnbox" id="warnBox"></div>
+    </div>
+  </div>
+
+  <div class="convert-cta">
+    <button onclick="convert()">🔄 CONVERTER PRA LEGACY 🔄</button>
+  </div>
+
+  <div class="notes">
+    <h3>⚠ O que se perde na conversão (o formato Legacy é mais simples):</h3>
+    <ul>
+      <li><b>noteType por nota</b> (4º valor do array, ex: "Hurt Note", "DODGE_NOTES") é removido — o Legacy só suporta <code>[time, data, sustain]</code>.</li>
+      <li><b>events</b> (mudança de câmera, troca de personagem, etc, no formato novo <code>[time, [[nome,valor1,valor2]]]</code>) não existem no Legacy puro e são descartados.</li>
+      <li><b>BPM por seção</b> (<code>changeBPM</code> / <code>bpm</code> dentro de cada seção) não é suportado — o Legacy usa um único BPM fixo pra música inteira (o valor de <code>bpm</code> raiz do chart).</li>
+      <li><b>gfSection</b> e <b>altAnim</b> por seção também não têm equivalente no Legacy e são descartados (mas não afetam quem canta a seção, já que isso continua vindo de <code>mustHitSection</code>).</li>
+      <li><b>player1 / player2 / gfVersion</b> são preservados dentro do objeto <code>song</code> de saída — a maioria dos engines baseados em Legacy/Kade também lê esses campos, mas confira se o seu engine alvo realmente usa isso.</li>
+      <li>Se o seu chart tiver <b>mudanças reais de BPM</b> (<code>changeBPM: true</code>), a conversão vai avisar quantas seções foram afetadas — vale revisar manualmente se o resultado ficar fora de tempo.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Feito para a comunidade de mods de Friday Night Funkin'.
+  </footer>
+</div>
+
+<script>
+const exampleChart = {
+  "player1": "bf",
+  "player2": "dad",
+  "player3": null,
+  "gfVersion": "gf",
+  "notes": [
+    {
+      "sectionBeats": 4,
+      "typeOfSection": 0,
+      "sectionNotes": [
+        [0, 0, 0, ""],
+        [500, 1, 0, ""],
+        [1000, 2, 0, ""],
+        [1500, 3, 0, "Hurt Note"]
+      ],
+      "altAnim": false,
+      "gfSection": false,
+      "mustHitSection": false,
+      "bpm": 120,
+      "changeBPM": false
+    },
+    {
+      "sectionBeats": 4,
+      "typeOfSection": 0,
+      "sectionNotes": [
+        [2000, 4, 0, ""],
+        [2500, 5, 0, ""],
+        [3000, 6, 700, ""],
+        [3500, 7, 0, "DODGE_NOTES"]
+      ],
+      "altAnim": false,
+      "gfSection": false,
+      "mustHitSection": true,
+      "bpm": 120,
+      "changeBPM": false
+    }
+  ],
+  "events": [
+    [1500, [["Add Camera Zoom", "0.02", "0.04"]]],
+    [3000, [["Change Character", "dad", "dad-alt"]]]
+  ],
+  "splashSkin": "noteSplashes",
+  "song": "Example Song",
+  "arrowSkin": "noteSkins/NOTE_assets",
+  "validScore": true,
+  "needsVoices": true,
+  "stage": "stage",
+  "format": "psych_v1_convert",
+  "speed": 1,
+  "bpm": 120
+};
+
+function loadExample(){
+  document.getElementById('input').value = JSON.stringify(exampleChart, null, 2);
+  hideError();
+}
+
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    document.getElementById('input').value = ev.target.result;
+    hideError();
+  };
+  reader.readAsText(file);
+});
+
+function showError(msg){
+  const box = document.getElementById('errorBox');
+  box.textContent = '✖ ' + msg;
+  box.style.display = 'block';
+}
+function hideError(){
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('warnBox').classList.remove('show');
+}
+
+function isPsych104Flat(data){
+  // flat top-level: notes is an array of sections with sectionNotes, and "song" (if present) is a string, not an object
+  if(!Array.isArray(data.notes) || !data.notes.length) return false;
+  const first = data.notes[0];
+  if(!first || !Array.isArray(first.sectionNotes)) return false;
+  if(data.song && typeof data.song === 'object') return false; // that's the old wrapped format instead
+  return true;
+}
+
+function convert(){
+  hideError();
+  const raw = document.getElementById('input').value.trim();
+  if(!raw){
+    showError('Cole ou envie um chart no formato Psych Engine 1.0.4 primeiro.');
+    return;
+  }
+
+  let data;
+  try{
+    data = JSON.parse(raw);
+  }catch(e){
+    showError('JSON inválido: ' + e.message);
+    return;
+  }
+
+  if(!isPsych104Flat(data)){
+    if(data.song && typeof data.song === 'object'){
+      showError('Esse JSON já parece estar no formato Legacy (tem um wrapper "song": {...}) — não há necessidade de converter.');
+    } else {
+      showError('Esse JSON não parece ser um chart no formato "flat" do Psych Engine 1.0.4 (faltam "notes[].sectionNotes" na raiz).');
+    }
+    return;
+  }
+
+  const songName = typeof data.song === 'string' ? data.song : 'Unknown';
+  const bpm = typeof data.bpm === 'number' ? data.bpm : 100;
+  const speed = typeof data.speed === 'number' ? data.speed : 1;
+
+  let droppedNoteTypes = 0;
+  let droppedBpmChangeSections = 0;
+  const droppedEvents = Array.isArray(data.events) ? data.events.reduce((acc, e) => acc + (Array.isArray(e[1]) ? e[1].length : 0), 0) : 0;
+
+  const legacySections = data.notes.map(section => {
+    const sectionNotes = (section.sectionNotes || []).map(n => {
+      if(n.length > 3 && typeof n[3] === 'string' && n[3].length){
+        droppedNoteTypes++;
+      }
+      return [n[0], n[1], n[2] || 0];
+    });
+
+    if(section.changeBPM === true && typeof section.bpm === 'number' && section.bpm !== bpm){
+      droppedBpmChangeSections++;
+    }
+
+    const lengthInSteps = typeof section.sectionBeats === 'number'
+      ? section.sectionBeats * 4
+      : (section.lengthInSteps || 16);
+
+    return {
+      sectionNotes,
+      lengthInSteps,
+      mustHitSection: !!section.mustHitSection
+    };
+  });
+
+  const legacyChart = {
+    song: {
+      song: songName,
+      bpm: bpm,
+      speed: speed,
+      notes: legacySections
+    }
+  };
+
+  // preserve a few widely-supported extra fields inside the song object (harmless for most Legacy/Kade-based parsers)
+  if(data.player1) legacyChart.song.player1 = data.player1;
+  if(data.player2) legacyChart.song.player2 = data.player2;
+  if(data.gfVersion) legacyChart.song.gfVersion = data.gfVersion;
+  if(typeof data.needsVoices === 'boolean') legacyChart.song.needsVoices = data.needsVoices;
+  if(data.stage) legacyChart.song.stage = data.stage;
+
+  const output = JSON.stringify(legacyChart, null, 2);
+  document.getElementById('output').value = output;
+
+  const totalNotes = legacySections.reduce((acc, s) => acc + s.sectionNotes.length, 0);
+
+  document.getElementById('stats').innerHTML =
+    `<span>Música: <b>${songName}</b></span>` +
+    `<span>Seções: <b>${legacySections.length}</b></span>` +
+    `<span>Notas: <b>${totalNotes}</b></span>` +
+    `<span>BPM fixo: <b>${bpm}</b></span>`;
+
+  const warnBox = document.getElementById('warnBox');
+  const warnings = [];
+  if(droppedNoteTypes) warnings.push(`⚠ <b>${droppedNoteTypes}</b> nota(s) tinham noteType (ex: "Hurt Note", "DODGE_NOTES") — removido, pois o Legacy não suporta.`);
+  if(droppedEvents) warnings.push(`⚠ <b>${droppedEvents}</b> evento(s) de chart (câmera, troca de personagem, etc) foram descartados — o Legacy não tem sistema de eventos embutido.`);
+  if(droppedBpmChangeSections) warnings.push(`⚠ <b>${droppedBpmChangeSections}</b> seção(ões) tinham <code>changeBPM: true</code> com um BPM diferente do BPM raiz (${bpm}) — o Legacy usa só um BPM fixo, então essas mudanças foram ignoradas. Revise o timing manualmente se necessário.`);
+
+  if(warnings.length){
+    warnBox.innerHTML = warnings.join('<br><br>');
+    warnBox.classList.add('show');
+  } else {
+    warnBox.classList.remove('show');
+  }
+}
+
+function copyOutput(){
+  const out = document.getElementById('output');
+  if(!out.value){ return; }
+  out.select();
+  out.setSelectionRange(0, 999999);
+  navigator.clipboard.writeText(out.value).then(() => {
+    flashButtonText(event.target, '✅ Copiado!');
+  }).catch(() => {
+    document.execCommand('copy');
+    flashButtonText(event.target, '✅ Copiado!');
+  });
+}
+
+function flashButtonText(btn, msg){
+  const original = btn.textContent;
+  btn.textContent = msg;
+  setTimeout(() => { btn.textContent = original; }, 1400);
+}
+
+function downloadOutput(){
+  const out = document.getElementById('output').value;
+  if(!out){ return; }
+  let fileName = 'chart-legacy.json';
+  try{
+    const parsed = JSON.parse(out);
+    const name = parsed.song && parsed.song.song ? parsed.song.song : 'chart';
+    fileName = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-legacy.json';
+  }catch(e){ /* ignore, use default name */ }
+
+  const blob = new Blob([out], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
